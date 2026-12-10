@@ -1,0 +1,18 @@
+[package]
+name = "swarm-harness"
+version = "0.1.0"
+edition = "2024"
+description = "Coordinate multi-agent work with decision models and an auditable handoff ledger"
+repository = "https://github.com/MarkLernReBar/swarm-harness"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+rusqlite = { version = "0.38", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+
+[dev-dependencies]
+tempfile = "3"

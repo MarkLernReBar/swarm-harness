@@ -1,0 +1,30 @@
+{
+  "goal": "Record the release desk's date convention and bring any conflicting instructions to a reviewer.",
+  "workers": {
+    "reader": { "protocol": "fixture", "id": "fixture-reader", "family": "fixture-worker" }
+  },
+  "tasks": [
+    {
+      "task_id": "first-notice",
+      "description": "Capture the original date convention.",
+      "acceptance_criteria": ["Retain the original date format."],
+      "source": "Original notice\nDecision: Release dates = Use ISO calendar dates."
+    },
+    {
+      "task_id": "later-notice",
+      "description": "Capture the later notice and check it against the earlier decision.",
+      "acceptance_criteria": ["Retain the later date format."],
+      "depends_on": ["first-notice"],
+      "source": "Later notice\nDecision: Release dates = Use month/day/year."
+    }
+  ],
+  "config": {
+    "version": "conflict-d1-v1",
+    "models": {
+      "extractor": { "protocol": "fixture", "id": "fixture-extractor", "family": "fixture-coordinator" }
+    },
+    "modes": { "separability": "off" },
+    "audit_rate": 0.0,
+    "bounce_limit": 1.0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "goal": "Build an inventory of the release desk's notices, preserving the decisions and open questions stated in each notice.",
+  "workers": {
+    "reader": { "protocol": "fixture", "id": "fixture-reader", "family": "fixture-worker" }
+  },
+  "tasks": [
+    {
+      "task_id": "calendar",
+      "description": "Capture the scheduling notice.",
+      "acceptance_criteria": ["Preserve the stated date convention."],
+      "source": "Scheduling notice\nDecision: Release dates = Use ISO calendar dates."
+    },
+    {
+      "task_id": "ownership",
+      "description": "Capture the sign-off notice.",
+      "acceptance_criteria": ["Preserve the named approver."],
+      "source": "Sign-off notice\nDecision: Sign-off owner = The release desk approves publication."
+    },
+    {
+      "task_id": "follow-up",
+      "description": "Append the follow-up notice after both preceding notices are filed.",
+      "acceptance_criteria": ["Preserve the unresolved question."],
+      "depends_on": ["calendar", "ownership"],
+      "source": "Follow-up notice\nQuestion: Which time zone applies to the publication deadline?"
+    }
+  ],
+  "config": {
+    "version": "inventory-d1-v1",
+    "models": {
+      "extractor": { "protocol": "fixture", "id": "fixture-extractor", "family": "fixture-coordinator" }
+    },
+    "concurrency": 2,
+    "modes": { "separability": "shadow" },
+    "audit_rate": 0.0
+  }
+}
