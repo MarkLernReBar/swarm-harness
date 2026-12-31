@@ -5,6 +5,7 @@ edition = "2024"
 description = "Coordinate multi-agent work with decision models and an auditable handoff ledger"
 repository = "https://github.com/MarkLernReBar/swarm-harness"
 readme = "README.md"
+license = "MIT"
 
 [dependencies]
 anyhow = "1"
